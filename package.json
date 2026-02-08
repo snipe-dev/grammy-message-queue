@@ -1,0 +1,54 @@
+{
+  "name": "grammy-message-queue",
+  "version": "0.1.0",
+  "description": "Reliable sequential message queue for Telegram bots built with grammy. Handles rate limits (429), retry_after and preserves message order.",
+  "keywords": [
+    "telegram",
+    "telegram-bot",
+    "grammy",
+    "message-queue",
+    "rate-limit",
+    "bot",
+    "queue"
+  ],
+  "author": "snipe-dev",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/snipe-dev/grammy-message-queue.git"
+  },
+  "homepage": "https://github.com/snipe-dev/grammy-message-queue#readme",
+  "bugs": {
+    "url": "https://github.com/snipe-dev/grammy-message-queue/issues"
+  },
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "require": "./dist/cjs/index.js",
+      "import": "./dist/esm/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build:esm": "tsc -p tsconfig.esm.json",
+    "build:cjs": "tsc -p tsconfig.cjs.json",
+    "build": "npm run build:esm && npm run build:cjs",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=16"
+  },
+  "peerDependencies": {
+    "grammy": "^1.39.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.1.0",
+    "typescript": "^5.4.0"
+  }
+}
